@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IThub | Пространство современных профессий для детей и подростков</title>
+  <meta name="description" content="Цифровое пространство IThub для детей и подростков: игры, мастер-классы, современные технологии, общение и развитие круглый год.">
+  <style>
+    :root {
+      --ink: #171821;
+      --muted: #5c6270;
+      --paper: #ffffff;
+      --lavender: #ede5ff;
+      --lavender-strong: #a77cff;
+      --lime: #95ff78;
+      --lime-soft: #ddffd5;
+      --blue-soft: #eaf5ff;
+      --line: rgba(23, 24, 33, 0.1);
+      --radius-lg: 30px;
+      --radius-md: 22px;
+      --radius-sm: 14px;
+      --shadow: 0 24px 70px rgba(38, 30, 69, 0.1);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        linear-gradient(120deg, rgba(237, 229, 255, 0.92), rgba(255, 255, 255, 0) 34%),
+        linear-gradient(245deg, rgba(221, 255, 213, 0.88), rgba(255, 255, 255, 0) 32%),
+        #fbfaf8;
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      overflow: hidden;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251, 250, 248, 0.76);
+      border-bottom: 1px solid rgba(23, 24, 33, 0.07);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      font-size: 25px;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--ink);
+      color: white;
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: white;
+    }
+
+    .button {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(23, 24, 33, 0.12);
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(23, 24, 33, 0.16);
+    }
+
+    .button.lime {
+      border-color: var(--lime);
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 30px 0 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.74fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-image,
+    .surface {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      min-height: 620px;
+      padding: clamp(30px, 5vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: white;
+    }
+
+    .kicker {
+      width: fit-content;
+      margin-bottom: 24px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin-bottom: 24px;
+      font-size: clamp(48px, 7vw, 92px);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(34px, 4.8vw, 66px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 25px;
+      line-height: 1.1;
+    }
+
+    .lead {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: clamp(20px, 2.4vw, 30px);
+      line-height: 1.34;
+      font-weight: 750;
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 30px 0 34px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--lime-soft);
+      font-weight: 850;
+      line-height: 1.15;
+    }
+
+    .pill.violet {
+      background: var(--lavender);
+    }
+
+    .hero-image {
+      position: relative;
+      min-height: 620px;
+      overflow: hidden;
+      background: var(--lavender);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .tag {
+      position: absolute;
+      z-index: 2;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: clamp(16px, 1.9vw, 24px);
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(23, 24, 33, 0.12);
+      white-space: nowrap;
+    }
+
+    .tag.one {
+      top: 28px;
+      left: 28px;
+    }
+
+    .tag.two {
+      top: 118px;
+      right: 26px;
+    }
+
+    .tag.three {
+      left: 28px;
+      bottom: 106px;
+    }
+
+    .tag.four {
+      right: 24px;
+      bottom: 34px;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.56fr);
+      gap: 34px;
+      align-items: end;
+      margin-bottom: 26px;
+    }
+
+    .section-head p,
+    .copy {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 21px;
+      line-height: 1.5;
+      font-weight: 650;
+    }
+
+    .surface {
+      padding: clamp(28px, 4.2vw, 48px);
+      background: white;
+    }
+
+    .surface.lavender {
+      background: var(--lavender);
+    }
+
+    .surface.lime {
+      background: var(--lime-soft);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 0.68fr) minmax(280px, 0.5fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .intro-lines {
+      display: grid;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 24px;
+      line-height: 1.42;
+      font-weight: 700;
+    }
+
+    .big-note {
+      min-height: 310px;
+      display: grid;
+      align-content: center;
+      padding: 34px;
+      border-radius: var(--radius-md);
+      background: var(--lime);
+      font-size: clamp(32px, 5vw, 62px);
+      line-height: 1;
+      font-weight: 950;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      min-height: 210px;
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .card:nth-child(2n) {
+      background: var(--lime-soft);
+    }
+
+    .card:nth-child(3n) {
+      background: var(--blue-soft);
+    }
+
+    .card h3 {
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .list-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list-grid li,
+    .line-item {
+      padding: 18px 20px;
+      border-radius: 999px;
+      background: white;
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 850;
+    }
+
+    .directions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0;
+    }
+
+    .direction {
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: var(--lavender);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .two-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .big-card {
+      min-height: 260px;
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: grid;
+      align-content: end;
+    }
+
+    .big-card:first-child {
+      background: var(--lavender);
+    }
+
+    .big-card:last-child {
+      background: var(--lime-soft);
+    }
+
+    .parent-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.64fr) minmax(280px, 0.5fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .parent-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .ecosystem {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(300px, 0.55fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 24px;
+      font-weight: 950;
+    }
+
+    .step span {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--lime);
+      font-size: 18px;
+    }
+
+    .faq {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    details {
+      border-radius: var(--radius-md);
+      background: white;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 22px;
+      font-size: 20px;
+      font-weight: 900;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details p {
+      margin: 0;
+      padding: 0 22px 22px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .final {
+      padding: 72px 0 86px;
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(320px, 0.54fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .price {
+      display: inline-flex;
+      margin: 24px 0;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--lime);
+      font-size: 28px;
+      font-weight: 950;
+    }
+
+    .form {
+      display: grid;
+      gap: 12px;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--ink);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .form h3 {
+      margin-bottom: 4px;
+      color: white;
+    }
+
+    .form input {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 16px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      outline: 2px solid transparent;
+    }
+
+    .form input::placeholder {
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .form input:focus {
+      outline-color: var(--lime);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .form .button {
+      margin-top: 4px;
+      width: 100%;
+      border-color: var(--lime);
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .form-note {
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .request-output {
+      display: none;
+      min-height: 112px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(149, 255, 120, 0.14);
+      color: white;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.45;
+    }
+
+    .footer {
+      padding: 30px 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .footer .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .section-head,
+      .intro,
+      .parent-grid,
+      .ecosystem,
+      .final-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .hero-image {
+        min-height: auto;
+      }
+
+      .hero-image {
+        height: 560px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .brand {
+        font-size: 22px;
+      }
+
+      .nav .button {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 18px;
+      }
+
+      .hero-copy,
+      .surface,
+      .form {
+        border-radius: 24px;
+      }
+
+      .checks,
+      .directions {
+        display: grid;
+      }
+
+      .pill,
+      .direction,
+      .list-grid li,
+      .line-item {
+        border-radius: 18px;
+      }
+
+      .hero-image {
+        height: 430px;
+      }
+
+      .tag {
+        font-size: 15px;
+      }
+
+      .tag.one,
+      .tag.three {
+        left: 14px;
+      }
+
+      .tag.two,
+      .tag.four {
+        right: 14px;
+      }
+
+      .section,
+      .final {
+        padding: 46px 0;
+      }
+
+      .cards,
+      .list-grid,
+      .two-cards,
+      .faq {
+        grid-template-columns: 1fr;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <nav class="container nav" aria-label="Навигация">
+        <a class="brand" href="#top" aria-label="IThub">
+          <span class="brand-mark">i</span>
+          <span>IThub</span>
+        </a>
+        <div class="nav-links">
+          <a href="#about">Что это</a>
+          <a href="#inside">Внутри</a>
+          <a href="#parents">Родителям</a>
+          <a href="#access">Ранний доступ</a>
+        </div>
+        <a class="button lime" href="#access">Оставить заявку</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="kicker">Запуск в сентябре</div>
+            <h1>Пространство современных профессий для детей и подростков</h1>
+            <p class="lead">Игры, мастер-классы, современные технологии, общение и развитие в одном месте. Продолжайте знакомиться с профессиями будущего вместе с IThub круглый год.</p>
+            <div class="checks" aria-label="Преимущества">
+              <span class="pill">✓ Игровой формат обучения</span>
+              <span class="pill violet">✓ Современные профессии и технологии</span>
+              <span class="pill">✓ Мастер-классы и онлайн-мероприятия</span>
+              <span class="pill violet">✓ Общение со сверстниками и наставниками</span>
+              <span class="pill">✓ Бесплатно для участников Креативных каникул</span>
+            </div>
+            <a class="button" href="#access">Оставить заявку</a>
+          </div>
+
+          <div class="hero-image" aria-label="Современные цифровые дети">
+            <img src="assets/kids-digital-hero.png" alt="Дети и подростки изучают современные цифровые профессии">
+            <span class="tag one">Дети</span>
+            <span class="tag two">Подростки</span>
+            <span class="tag three">Игры</span>
+            <span class="tag four">Технологии</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container surface intro">
+          <div>
+            <div class="kicker">Что это такое</div>
+            <h2>Не просто занятия. Пространство, в котором хочется оставаться.</h2>
+          </div>
+          <div class="intro-lines">
+            <p>После завершения Креативных каникул дети часто не хотят расставаться с друзьями, наставниками и атмосферой проекта.</p>
+            <p>Поэтому мы создаём цифровое пространство IThub, где знакомство с современными профессиями продолжается круглый год.</p>
+            <p>Здесь можно участвовать в мастер-классах, знакомиться с новыми направлениями, проходить курсы, общаться и находить единомышленников.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Учимся через игру, проекты и общение</h2>
+            <p>Детям важно не просто слушать. Им хочется пробовать, выбирать, общаться, ошибаться и видеть результат.</p>
+          </div>
+          <div class="cards">
+            <article class="card"><h3>Игровые механики</h3><p>Активности, задания и челленджи.</p></article>
+            <article class="card"><h3>Живое общение</h3><p>Друзья, команды и совместные проекты.</p></article>
+            <article class="card"><h3>Наставники и аниматоры</h3><p>Поддерживают вовлечённость и помогают раскрыться.</p></article>
+            <article class="card"><h3>Реальные проекты</h3><p>Создание собственных игр, роликов и цифровых продуктов.</p></article>
+            <article class="card"><h3>Современные технологии</h3><p>Искусственный интеллект, дизайн, разработка и многое другое.</p></article>
+            <article class="card"><h3>Без скучных лекций</h3><p>Практика вместо теории.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="inside">
+        <div class="container surface lavender">
+          <div class="section-head">
+            <h2>Что получает участник</h2>
+            <p>Подписка открывает доступ к регулярным событиям, сообществу и активностям проекта.</p>
+          </div>
+          <ul class="list-grid">
+            <li>онлайн-мастер-классы</li>
+            <li>воркшопы</li>
+            <li>игровые мероприятия</li>
+            <li>тематические встречи</li>
+            <li>профориентационные активности</li>
+            <li>доступ к сообществу</li>
+            <li>участие в общих событиях проекта</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container surface">
+          <div class="section-head">
+            <h2>Погружайтесь глубже в интересующие направления</h2>
+            <p>Курсы проходят в небольших группах в режиме реального времени вместе с наставником.</p>
+          </div>
+          <div class="directions" aria-label="Доступные направления">
+            <span class="direction">программирование</span>
+            <span class="direction">разработка игр</span>
+            <span class="direction">цифровой дизайн</span>
+            <span class="direction">кинопроизводство</span>
+            <span class="direction">искусственный интеллект</span>
+            <span class="direction">маркетинг</span>
+            <span class="direction">кибербезопасность</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Подходит детям с любым уровнем подготовки</h2>
+            <p>Можно прийти с нуля или продолжить развивать уже найденный интерес.</p>
+          </div>
+          <div class="two-cards">
+            <article class="big-card">
+              <h3>Новичкам</h3>
+              <p class="copy">Попробовать современные профессии и понять свои интересы.</p>
+            </article>
+            <article class="big-card">
+              <h3>Тем, кто уже увлечён технологиями</h3>
+              <p class="copy">Получать более сложные задания и развивать навыки дальше.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="parents">
+        <div class="container parent-grid">
+          <div class="surface lime">
+            <div class="kicker">Для родителей</div>
+            <h2>Безопасная среда для развития ребёнка</h2>
+          </div>
+          <div class="parent-list">
+            <div class="line-item">регулярная полезная активность</div>
+            <div class="line-item">современное окружение</div>
+            <div class="line-item">проверенные наставники</div>
+            <div class="line-item">развитие интересов ребёнка</div>
+            <div class="line-item">новые знакомства</div>
+            <div class="line-item">знакомство с профессиями будущего</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container surface ecosystem">
+          <div>
+            <div class="kicker">Экосистема IThub</div>
+            <h2>Больше, чем отдельный проект</h2>
+            <p class="copy" style="margin-top: 22px;">Ребёнок может постепенно знакомиться с современными профессиями и выбирать собственную траекторию развития внутри экосистемы IThub.</p>
+          </div>
+          <div class="steps" aria-label="Путь внутри экосистемы">
+            <div class="step"><span>1</span>Пространство IThub</div>
+            <div class="step"><span>2</span>Дополнительные курсы</div>
+            <div class="step"><span>3</span>Креативные каникулы</div>
+            <div class="step"><span>4</span>Осенние и весенние программы</div>
+            <div class="step"><span>5</span>Школа IThub</div>
+            <div class="step"><span>6</span>Колледж IThub</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Вопросы и ответы</h2>
+            <p>Коротко о старте, участии и форматах.</p>
+          </div>
+          <div class="faq">
+            <details open><summary>Когда стартует проект?</summary><p>Старт запланирован на сентябрь.</p></details>
+            <details><summary>Можно ли участвовать без Креативных каникул?</summary><p>Да.</p></details>
+            <details><summary>Будут ли платные программы?</summary><p>Да, отдельные курсы оплачиваются дополнительно.</p></details>
+            <details><summary>Нужен ли опыт?</summary><p>Нет.</p></details>
+            <details><summary>Подходит ли проект подросткам?</summary><p>Да, программа рассчитана на детей и подростков разных возрастов.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="final" id="access">
+        <div class="container final-grid">
+          <div class="surface lavender">
+            <div class="kicker">Ранний доступ</div>
+            <h2>Сейчас собираем первый набор участников</h2>
+            <p class="copy" style="margin-top: 22px;">Запуск проекта состоится в сентябре. Уже сейчас можно оставить заявку и получить информацию одним из первых.</p>
+            <div class="price">Подписка от 500 ₽ в месяц</div>
+            <p class="copy">Для участников Креативных каникул доступ будет бесплатным. Старт проекта — сентябрь. Количество мест в первых группах ограничено.</p>
+          </div>
+          <form class="form" id="leadForm">
+            <h3>Получить ранний доступ</h3>
+            <input type="text" name="parent" placeholder="Имя родителя" required>
+            <input type="tel" name="phone" placeholder="Телефон" required>
+            <input type="email" name="email" placeholder="E-mail" required>
+            <input type="number" name="age" min="5" max="18" placeholder="Возраст ребёнка" required>
+            <button class="button" type="submit">Получить ранний доступ</button>
+            <div class="form-note" id="formNote">После отправки появится готовый текст заявки.</div>
+            <output class="request-output" id="requestOutput"></output>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <span>IThub</span>
+        <span>Пространство современных профессий для детей и подростков</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("leadForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const text = [
+        "Заявка на ранний доступ в пространство IThub",
+        `Имя родителя: ${data.get("parent")}`,
+        `Телефон: ${data.get("phone")}`,
+        `E-mail: ${data.get("email")}`,
+        `Возраст ребёнка: ${data.get("age")}`
+      ].join("\n");
+      const output = document.getElementById("requestOutput");
+      const note = document.getElementById("formNote");
+      output.textContent = text;
+      output.style.display = "block";
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text)
+          .then(() => note.textContent = "Заявка собрана и скопирована.")
+          .catch(() => note.textContent = "Заявка собрана ниже.");
+      } else {
+        note.textContent = "Заявка собрана ниже.";
+      }
+      event.currentTarget.querySelector("button").textContent = "Заявка готова";
+    });
+  </script>
+</body>
+</html>
